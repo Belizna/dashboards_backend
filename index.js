@@ -43,6 +43,8 @@ import { bookmarks_add, bookmarks_add_bookfilter, bookmarks_add_bookRomans, book
 import CheckAuth from './utils/CheckAuth.js'
 import { mirf_add, mirf_get, mirf_edit, mirf_delete } from './controller/mirfController.js'
 
+import { purposeBooks_add, purposeBooks_delete, purposeBooks_get } from './controller/purposeBooksController.js'
+
 dotenv.config()
 
 mongoose.connect(process.env.MONGODB_URI,
@@ -85,6 +87,10 @@ app.get('/purpose/', purpose_get)
 app.post('/purpose/add', purpose_add)
 app.patch('/purpose/edit/:id', purpose_edit)
 app.delete('/purpose/delete/:id', purpose_delete)
+
+app.get('/purposebooks/:year', purposeBooks_get)
+app.post('/purposebooks/add', purposeBooks_add)
+app.delete('/purposebooks/delete/:id', purposeBooks_delete)
 
 app.get('/comics/:collection_comics', comics_get)
 app.post('/comics/add', comics_add)

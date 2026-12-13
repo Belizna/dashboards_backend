@@ -3,6 +3,8 @@ import PulseModel from "../models/Pulse.js"
 import AuthorFilter from "../models/AuthorDiffFilter.js";
 import ScratchModel from "../models/TopsScratch.js"
 import PulseScratchModel from "../models/PulseScratch.js"
+import PurposeBooksModel from "../models/PurposeBooks.js";
+import { format } from 'date-fns';
 
 export const get_write_diff_books = async (req, res) => {
     try {
@@ -68,6 +70,14 @@ export const edit_write_diff_books = async (req, res) => {
 
             await pulseDoc.save()
 
+            await PurposeBooksModel.
+                findByIdAndUpdate(req.params.id, {
+                    read_date: format(new Date(), 'dd-MM-yyyy'),
+                    status: 'completed',
+                    author: req.body.author,
+                    book_name: req.body.book_name,
+                })
+
             if (book.compilation === 'Романы') {
 
                 const scratch = await ScratchModel.find({ name: req.body.book_name })
@@ -114,6 +124,14 @@ export const edit_write_diff_books = async (req, res) => {
         else if (book.presence === 'Прочитано' && req.body.presence === 'Не Прочитано') {
 
             await PulseModel.deleteMany({ id_object: req.params.id })
+
+            await PurposeBooksModel.
+                findByIdAndUpdate(req.params.id, {
+                    read_date: "",
+                    status: 'planned',
+                    author: req.body.author,
+                    book_name: req.body.book_name,
+                })
 
             if (book.compilation === 'Романы') {
                 await ScratchModel.updateOne({ name: req.body.book_name },

@@ -1,6 +1,5 @@
 import BookmarksModel from "../models/Bookmarks.js";
 import BookFilter from "../models/BookDiffFilter.js"
-import BookModel from "../models/BookDiff.js"
 import WriteBooksModel from "../models/WriteBooksDiff.js";
 import AuthorFilter from "../models/AuthorDiffFilter.js"
 import ScratchModel from "../models/TopsScratch.js"
@@ -29,15 +28,6 @@ export const bookmarks_add_bookRomans = async (req, res) => {
 
     try {
 
-        const bookDoc = new BookModel({
-            book_name: req.body.cycle,
-            summ_book: 0,
-            presence: 'Нет',
-            compilation: 'Романы'
-        })
-        const book = await bookDoc.save()
-
-
         const write_books_doc = new WriteBooksModel({
             book_name: req.body.cycle,
             format: 'роман',
@@ -48,7 +38,7 @@ export const bookmarks_add_bookRomans = async (req, res) => {
         })
         const writeBook = await write_books_doc.save()
 
-        if (book && writeBook) {
+        if (writeBook) {
             await BookmarksModel.findByIdAndDelete(req.body._id)
         }
 
@@ -87,7 +77,7 @@ export const bookmarks_add_bookfilter = async (req, res) => {
         if (filter) {
             await BookmarksModel.findByIdAndDelete(req.body._id)
         }
-        
+
         const scratchDoc = new ScratchModel({
             name: req.body.cycle,
             status: 'Не выполнено',
