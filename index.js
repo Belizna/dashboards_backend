@@ -44,6 +44,7 @@ import CheckAuth from './utils/CheckAuth.js'
 import { mirf_add, mirf_get, mirf_edit, mirf_delete } from './controller/mirfController.js'
 
 import { purposeBooks_add, purposeBooks_delete, purposeBooks_get } from './controller/purposeBooksController.js'
+import { purposeGames_add, purposeGames_delete, purposeGames_get } from './controller/purposeGamesController.js'
 
 dotenv.config()
 
@@ -91,6 +92,10 @@ app.delete('/purpose/delete/:id', purpose_delete)
 app.get('/purposebooks/:year', purposeBooks_get)
 app.post('/purposebooks/add', purposeBooks_add)
 app.delete('/purposebooks/delete/:id', purposeBooks_delete)
+
+app.get('/purposegames/:year', purposeGames_get)
+app.post('/purposegames/add', purposeGames_add)
+app.delete('/purposegames/delete/:id', purposeGames_delete)
 
 app.get('/comics/:collection_comics', comics_get)
 app.post('/comics/add', comics_add)

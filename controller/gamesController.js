@@ -2,6 +2,8 @@ import GamesModel from '../models/Games.js'
 import PulseModel from '../models/Pulse.js'
 import PulseScratchModel from "../models/PulseScratch.js"
 import ScratchModel from "../models/TopsScratch.js"
+import PurposeGamesModel from '../models/PurposeGames.js'
+import { format } from 'date-fns';
 
 export const delete_games = async (req, res) => {
     try {
@@ -25,6 +27,7 @@ export const edit_games = async (req, res) => {
         const games = await GamesModel.findById(req.params.id)
 
         if (games.presence === 'Не Пройдено' && req.body.presence === 'Пройдено') {
+
             const pulseDoc = new PulseModel({
                 date_pulse: Date.now(),
                 name_pulse: req.body.game_name,
@@ -36,22 +39,32 @@ export const edit_games = async (req, res) => {
 
             await pulseDoc.save()
 
+            await PurposeGamesModel.
+                findByIdAndUpdate(req.params.id, {
+                    read_date: format(new Date(), 'dd-MM-yyyy'),
+                    status: 'completed',
+                    compilation: req.body.compilation,
+                    game_name: req.body.game_name,
+                })
+
             const scratch = await ScratchModel.find({ name: req.body.game_name })
 
-            await ScratchModel.updateOne({ name: req.body.game_name },
-                {
-                    status: 'Выполнено'
-                }
-            )
+            if (scratch.length > 0) {
+                await ScratchModel.updateOne({ name: req.body.game_name },
+                    {
+                        status: 'Выполнено'
+                    }
+                )
 
-            const pulseDocScratch = new PulseScratchModel({
-                date_pulse: Date.now(),
-                name_pulse: req.body.game_name,
-                category_pulse: 'Игры',
-                id_object: scratch[0]._id.toString()
-            })
+                const pulseDocScratch = new PulseScratchModel({
+                    date_pulse: Date.now(),
+                    name_pulse: req.body.game_name,
+                    category_pulse: 'Игры',
+                    id_object: scratch[0]._id.toString()
+                })
 
-            await pulseDocScratch.save()
+                await pulseDocScratch.save()
+            }
 
         }
         else if (games.presence === 'Пройдено' && req.body.presence === 'Не Пройдено') {
@@ -64,6 +77,14 @@ export const edit_games = async (req, res) => {
             )
 
             await PulseScratchModel.deleteMany({ name_pulse: req.body.game_name })
+
+            await PurposeGamesModel.
+                findByIdAndUpdate(req.params.id, {
+                    read_date: "",
+                    status: 'planned',
+                    compilation: req.body.compilation,
+                    game_name: req.body.game_name,
+                })
 
         }
         else {
