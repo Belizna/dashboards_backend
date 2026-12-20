@@ -121,6 +121,7 @@ export const edit_booksFilter = async (req, res) => {
                 compilation: req.body.compilation,
                 key: req.body.key,
                 active: req.body.active,
+                active_read: req.body.active_read,
             })
 
         res.status(200).json({
@@ -164,6 +165,7 @@ export const add_booksFilter = async (req, res) => {
             compilation: req.body.compilation,
             key: req.body.key,
             active: req.body.active,
+            active_read: req.body.active_read,
         })
 
         const booksFilter = await booksFilterrDoc.save()
@@ -506,13 +508,15 @@ export const get_booksdiff_listgroup = async (req, res) => {
                         flagRom > 0 ? group.push({ staticWrite: `Роман (${arr.count - countNotPresenceRomans}/${arr.count}): `, listWrite: Romans }) :
                             group
             })
-            booksWriteListGroup.push({
-                nameCompilation: filters[i].compilation,
-                keyBooks: filters[i].key,
-                procent: (100 - ((countNotPresenceBigStory +
-                    countNotPresenceStory + countNotPresenceRomans) * 100 / countSum)).toFixed(2),
-                group: group
-            })
+            if (filters[i].active_read === 'Да') {
+                booksWriteListGroup.push({
+                    nameCompilation: filters[i].compilation,
+                    keyBooks: filters[i].key,
+                    procent: (100 - ((countNotPresenceBigStory +
+                        countNotPresenceStory + countNotPresenceRomans) * 100 / countSum)).toFixed(2),
+                    group: group
+                })
+            }
         }
 
         booksWriteListGroup.sort((a, b) => b.procent - a.procent)

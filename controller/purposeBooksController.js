@@ -6,14 +6,13 @@ export const purposeBooks_get = async (req, res) => {
 
     try {
 
-        const write_booksDiff = await WriteBooksModel.find({ presence: "Не Прочитано" })
-        const write_books2 = await WriteBooks.find({ presence: "Не Прочитано" })
+        const write_books = await WriteBooksModel.find({ presence: "Не Прочитано" })
         const purposeBooks = await PurposeBooksModel.find({ year_books: req.params.year })
 
-        const write_books = [...write_booksDiff, ...write_books2]
-
         const planned = purposeBooks.length
+
         const completed = purposeBooks.filter(item => item.status === 'completed').length;
+
         const percent = planned > 0
             ? Number(((completed / planned) * 100).toFixed(2))
             : 0;
@@ -23,6 +22,12 @@ export const purposeBooks_get = async (req, res) => {
             completed: completed,
             percent: percent
         }
+
+        const romans = write_books.filter(item => item.presence === 'Не Прочитано' &&
+            item.format === 'роман'
+        ).length;
+
+        console.log(romans)
 
         res.status(200).json({ write_books, purposeBooks, data })
     }

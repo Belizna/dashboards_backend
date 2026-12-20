@@ -11,6 +11,9 @@ const BookDiffFilterSchema = new mongoose.Schema({
     },
     active: {
         type: String,
+    },
+    active_read: {
+        type: String,
     }
 })
 

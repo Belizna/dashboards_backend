@@ -45,6 +45,7 @@ import { mirf_add, mirf_get, mirf_edit, mirf_delete } from './controller/mirfCon
 
 import { purposeBooks_add, purposeBooks_delete, purposeBooks_get } from './controller/purposeBooksController.js'
 import { purposeGames_add, purposeGames_delete, purposeGames_get } from './controller/purposeGamesController.js'
+import { archivePiggyBank, createPiggyBank, createPiggyBankTransaction, deletePiggyBank, getArchivedPiggyBanks, getPiggyBanks, getPiggyBankTransactions, restorePiggyBank, updatePiggyBank } from './controller/piggyController.js'
 
 dotenv.config()
 
@@ -184,6 +185,16 @@ app.post('/bookmarks/add/romans/', bookmarks_add_bookRomans)
 app.get('/bookmarks/', bookmarks_get)
 app.delete('/bookmarks/delete/:id', bookmarks_delete)
 app.patch('/bookmarks/edit/:id', bookmarks_edit)
+
+app.get('/piggy', getPiggyBanks)
+app.get('/piggy/archived', getArchivedPiggyBanks)
+app.post('/piggy', createPiggyBank)
+app.put('/piggy/:id', updatePiggyBank)
+app.patch('/piggy/:id/archive', archivePiggyBank)
+app.patch('/piggy/:id/restore', restorePiggyBank)
+app.delete('/piggy/:id', deletePiggyBank)
+app.get('/piggy/transactions', getPiggyBankTransactions)
+app.post('/piggy/:id/transactions', createPiggyBankTransaction)
 
 app.get('/collection/card/:collection_card', get_card)
 app.get('/collection/cards/', get_card_listgroup)
